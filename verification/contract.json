@@ -1,0 +1,8 @@
+{
+  "scope": "按来源隔离长连接，单连接独占租约，未读完、关闭或协议错误后不得复用。套接字由调用方关闭。",
+  "domain": "来源匹配、完整消费、关闭和重复释放组合。",
+  "mutant": [
+    "    if !consumed || closing { c.valid = false; } return true;",
+    "    if !consumed && closing { c.valid = false; } return true;"
+  ]
+}
